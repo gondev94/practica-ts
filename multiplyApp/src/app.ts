@@ -1,0 +1,19 @@
+import { yarg as argv } from "./config/plugins/yargs.plugin.js";
+import { ServerApp } from "./presentation/server.app.js";
+
+console.log(process.argv);
+
+(async () => {
+    await main();
+})();
+
+async function main() {
+    const {
+        b: base,
+        l: limit,
+        s: showTable,
+        n: fileName,
+        d: destination,
+    } = argv;
+    ServerApp.run({ base, limit, showTable, fileName, destination });
+}
