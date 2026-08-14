@@ -16,7 +16,7 @@ export class FileSystemDatasource implements LogDatasource {
     }
 
     private createLogsFiles = () => {
-        if (fs.existsSync(this.logPath)) {
+        if (!fs.existsSync(this.logPath)) {
             fs.mkdirSync(this.logPath);
         }
         [this.allLogsPath, this.mediumLogsPath, this.highLogsPath].forEach(
@@ -29,7 +29,7 @@ export class FileSystemDatasource implements LogDatasource {
 
     async saveLog(newlog: LogEntity): Promise<void> {
         const logAsJson = `${JSON.stringify(newlog)}\n`;
-        fs.appendFileSync(this.allLogsPath, `${JSON.stringify(logAsJson)}\n`);
+        fs.appendFileSync(this.allLogsPath, logAsJson);
 
         if (newlog.level === LogSeverityLevel.low) return;
 
@@ -45,10 +45,7 @@ export class FileSystemDatasource implements LogDatasource {
         const logs = content.split("\n").map(LogEntity.fromJson);
         // const logs = content.split("\n").map((log) => LogEntity.fromJson(log));
         return logs;
-
-        
-
-    }
+    };
     async getLogs(severityLevel: LogSeverityLevel): Promise<LogEntity[]> {
         switch (severityLevel) {
             case LogSeverityLevel.low:
@@ -58,7 +55,9 @@ export class FileSystemDatasource implements LogDatasource {
             case LogSeverityLevel.high:
                 return this.getLogsFromFile(this.highLogsPath);
             default:
-                throw new Error(`${severityLevel} is not a valid severity level`);
+                throw new Error(
+                    `${severityLevel} is not a valid severity level`,
+                );
         }
     }
 }
