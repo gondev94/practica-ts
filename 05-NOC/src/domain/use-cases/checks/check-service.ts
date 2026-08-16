@@ -22,16 +22,21 @@ export class CheckService implements CheckServiceUseCase {
                 throw new Error(`Error: ${request.statusText}`);
             }
 
-            const log = new LogEntity(
-                `Service ${url} working`,
-                LogSeverityLevel.low,
-            );
+            const log = new LogEntity({
+                message: `Service ${url} working`,
+                level: LogSeverityLevel.low,
+                origin: "check-service.ts",
+            });
             this.logRepository.saveLog(log);
             this.successCallback();
             return true;
         } catch (error) {
             const errorMessage = `${error}`;
-            const log = new LogEntity(`${errorMessage}`, LogSeverityLevel.high);
+            const log = new LogEntity({
+                message: `${errorMessage}`,
+                level: LogSeverityLevel.high,
+                origin: "check-service.ts",
+            });
             this.logRepository.saveLog(log);
             this.errorCallback(`${errorMessage}`);
             return false;

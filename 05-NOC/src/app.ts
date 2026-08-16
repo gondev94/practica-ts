@@ -6,12 +6,10 @@ const name: string = "Gonzalo";
 
 console.log("Hello World");
 
-
-(async() => {
+(async () => {
     main();
 })();
 
 function main() {
     ServerApp.start();
-    console.log(envs)
 }
